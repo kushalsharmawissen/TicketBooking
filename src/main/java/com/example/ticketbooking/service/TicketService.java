@@ -26,8 +26,12 @@ public class TicketService {
         return TicketResponse.from(ticketRepository.save(ticket));
     }
 
-    public TicketResponse getById(Long id) {
-        return TicketResponse.from(findOrThrow(id));
+    public TicketResponse getById(Long id, String status) {
+        Ticket ticket = findOrThrow(id);
+        if (status != null && !status.isBlank() && !ticket.getStatus().name().equalsIgnoreCase(status)) {
+            throw new TicketNotFoundException(id);
+        }
+        return TicketResponse.from(ticket);
     }
 
     public List<TicketResponse> getAll() {
