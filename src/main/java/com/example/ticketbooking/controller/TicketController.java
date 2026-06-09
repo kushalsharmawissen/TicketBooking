@@ -26,8 +26,9 @@ public class TicketController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<TicketResponse> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(ticketService.getById(id));
+    public ResponseEntity<TicketResponse> getById(@PathVariable Long id,
+                                                   @RequestParam(required = false) String name) {
+        return ResponseEntity.ok(ticketService.getById(id, name));
     }
 
     @GetMapping
